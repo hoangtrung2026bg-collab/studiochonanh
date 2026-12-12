@@ -26,7 +26,8 @@
 
   var params = new URLSearchParams(location.search);
   var token = (params.get('a') || '').replace(/[^A-Za-z0-9]/g, '');
-  var src = APP_URL + (token ? '?a=' + token : '');
+  var photo = (params.get('p') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  var src = APP_URL + (token ? '?a=' + token + (photo ? '&p=' + photo : '') : '');
 
   var f = document.createElement('iframe');
   f.src = src;
