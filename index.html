@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111013">
+<title>Quang Vinh Studio — Chọn ảnh</title>
+<meta name="description" content="Xem và chọn ảnh cưới cùng Quang Vinh Studio">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c93fe0'/%3E%3Cstop offset='1' stop-color='%237a2bd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='32' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;height:100%;background:#111013;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#111013}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#9c98a5;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .3s}
+  #loading i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#d861f2;animation:s .7s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="loading"><i></i><div>Đang tải...</div></div>
+<script>
+  /* ====== CHỈ CẦN SỬA DÒNG NÀY ======
+     Dán "URL ứng dụng web" của Apps Script (kết thúc bằng /exec) vào giữa hai dấu nháy. */
+  var APP_URL = https://script.google.com/macros/s/AKfycbwLBqZZvbAuQ0aj5Qs_LfVt_CApCzYjJA3x7hPwdlVnBSyV6BpJZc4AzmSzS-VrOsWN/exec';
+  /* ================================== */
+
+  var params = new URLSearchParams(location.search);
+  var token = (params.get('a') || '').replace(/[^A-Za-z0-9]/g, '');
+  var src = APP_URL + (token ? '?a=' + token : '');
+
+  var f = document.createElement('iframe');
+  f.src = src;
+  f.title = 'Chọn ảnh';
+  f.allow = 'clipboard-write; fullscreen; web-share';
+  f.setAttribute('allowfullscreen', '');
+  f.onload = function () {
+    var l = document.getElementById('loading');
+    l.style.opacity = '0';
+    setTimeout(function () { l.remove(); }, 300);
+  };
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
