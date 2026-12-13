@@ -45,6 +45,8 @@
   f.title = 'Chọn ảnh';
   f.allow = 'clipboard-write; fullscreen; web-share';
   f.setAttribute('allowfullscreen', '');
+  /* Mở web KHÔNG kèm tài khoản Google của máy: tránh lỗi 'Rất tiếc, không thể mở tệp' khi máy đăng nhập Google */
+  f.setAttribute('credentialless', '');
   /* Web chọn ảnh báo "đã tải xong" bằng tin nhắn 'qv-ready'.
      Nếu không nhận được (VD máy tính đăng nhập nhiều tài khoản Google → Drive báo
      "Rất tiếc, không thể mở tệp") thì tự mở thẳng link Google, luôn chạy được. */
