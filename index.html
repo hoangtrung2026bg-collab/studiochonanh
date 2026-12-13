@@ -45,11 +45,20 @@
   f.title = 'Chọn ảnh';
   f.allow = 'clipboard-write; fullscreen; web-share';
   f.setAttribute('allowfullscreen', '');
-  f.onload = function () {
-    var l = document.getElementById('loading');
-    l.style.opacity = '0';
-    setTimeout(function () { l.remove(); }, 300);
-  };
+  /* Web chọn ảnh báo "đã tải xong" bằng tin nhắn 'qv-ready'.
+     Nếu không nhận được (VD máy tính đăng nhập nhiều tài khoản Google → Drive báo
+     "Rất tiếc, không thể mở tệp") thì tự mở thẳng link Google, luôn chạy được. */
+  var ok = false;
+  function hide() {
+    var l = document.getElementById('loading'); if (!l) return;
+    l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 300);
+  }
+  function fallback() { if (!ok) location.replace(src); }
+  window.addEventListener('message', function (e) {
+    if (e.data === 'qv-ready' && /\.googleusercontent\.com$|\.google\.com$/.test(e.origin)) { ok = true; hide(); }
+  });
+  f.onload = function () { setTimeout(fallback, 5000); };
+  setTimeout(fallback, 30000);
   document.body.appendChild(f);
 </script>
 </body>
