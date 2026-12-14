@@ -48,19 +48,17 @@
   /* Mở web KHÔNG kèm tài khoản Google của máy: tránh lỗi 'Rất tiếc, không thể mở tệp' khi máy đăng nhập Google */
   f.setAttribute('credentialless', '');
   /* Web chọn ảnh báo "đã tải xong" bằng tin nhắn 'qv-ready'.
-     Nếu không nhận được (VD máy tính đăng nhập nhiều tài khoản Google → Drive báo
-     "Rất tiếc, không thể mở tệp") thì tự mở thẳng link Google, luôn chạy được. */
+*/
   var ok = false;
   function hide() {
     var l = document.getElementById('loading'); if (!l) return;
     l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 300);
   }
-  function fallback() { if (!ok) location.replace(src); }
   window.addEventListener('message', function (e) {
     if (e.data === 'qv-ready' && /\.googleusercontent\.com$|\.google\.com$/.test(e.origin)) { ok = true; hide(); }
   });
-  f.onload = function () { setTimeout(fallback, 5000); };
-  setTimeout(fallback, 30000);
+  /* Ẩn vòng tải khi web báo sẵn sàng; dự phòng ẩn sau khi khung tải xong (không tự chuyển trang). */
+  f.onload = function () { setTimeout(hide, 1500); };
   document.body.appendChild(f);
 </script>
 </body>
